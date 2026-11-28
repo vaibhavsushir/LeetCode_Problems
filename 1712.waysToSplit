@@ -1,4 +1,3 @@
-
 class Solution {
     public int waysToSplit(int[] nums) {
         int mod = 1000000007;
