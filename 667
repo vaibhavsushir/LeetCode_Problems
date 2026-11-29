@@ -1,0 +1,23 @@
+class Solution {
+    public int[] constructArray(int n, int k) {
+        int[] ans = new int[n];
+
+        int left = 1, right = n;
+        int i = 0;
+
+        while (k > 1) {
+            if (k % 2 == 1) {
+                ans[i++] = left++;
+            } else {
+                ans[i++] = right--;
+            }
+            k--;
+        }
+
+        while (left <= right) {
+            ans[i++] = left++;
+        }
+
+        return ans;
+    }
+}
