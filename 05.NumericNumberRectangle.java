@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.Scanner; 
  class NumericNumberRectangle {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
