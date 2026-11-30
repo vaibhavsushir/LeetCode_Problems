@@ -1,5 +1,5 @@
 import java.util.Scanner;
- class occorences {
+ class occorences{
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int[] numarr = {1,2,3,3,4,5,6,3};
