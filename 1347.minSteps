@@ -6,7 +6,6 @@ class Solution {
             freq[s.charAt(i) - 'a']++;
             freq[t.charAt(i) - 'a']--;
         }
-
         int ans = 0;
 
         for (int count : freq) {
