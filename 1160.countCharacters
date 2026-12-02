@@ -1,4 +1,3 @@
-
 class Solution {
     public int countCharacters(String[] words, String chars) {
         int[] freq = new int[26];
