@@ -13,7 +13,6 @@ class Solution {
         ListNode dummy = new ListNode(0);
         dummy.next = head;
         HashMap<Integer, ListNode> map = new HashMap<>();
-
         int sum = 0;
 
         for (ListNode curr = dummy; curr != null; curr = curr.next) {
