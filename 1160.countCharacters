@@ -1,7 +1,6 @@
 class Solution {
     public int countCharacters(String[] words, String chars) {
         int[] freq = new int[26];
-
         for (char c : chars.toCharArray()) {
             freq[c - 'a']++;
         }
