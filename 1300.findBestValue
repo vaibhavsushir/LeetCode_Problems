@@ -5,7 +5,6 @@ class Solution {
         for (int num : arr) {
             right = Math.max(right, num);
         }
-
         int ans = right;
         int diff = Integer.MAX_VALUE;
 
