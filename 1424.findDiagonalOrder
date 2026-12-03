@@ -1,5 +1,4 @@
 import java.util.*;
-
 class Solution {
     public int[] findDiagonalOrder(List<List<Integer>> nums) {
         List<Integer> ans = new ArrayList<>();
