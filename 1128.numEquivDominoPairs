@@ -1,4 +1,4 @@
-class Solution {
+class Solution{
     public int numEquivDominoPairs(int[][] dominoes) {
         int[] count = new int[100];
         int ans = 0;
