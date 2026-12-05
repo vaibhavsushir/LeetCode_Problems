@@ -1,0 +1,38 @@
+
+class Solution {
+    public String pushDominoes(String dominoes) {
+        char[] arr = ("L" + dominoes + "R").toCharArray();
+
+        int i = 0;
+
+        for (int j = 1; j < arr.length; j++) {
+
+            if (arr[j] == '.') {
+                continue;
+            }
+
+            if (j - i > 1) {
+
+                if (arr[i] == arr[j]) {
+                    for (int k = i + 1; k < j; k++) {
+                        arr[k] = arr[i];
+                    }
+                }
+
+                else if (arr[i] == 'R' && arr[j] == 'L') {
+                    int l = i + 1;
+                    int r = j - 1;
+
+                    while (l < r) {
+                        arr[l++] = 'R';
+                        arr[r--] = 'L';
+                    }
+                }
+            }
+
+            i = j;
+        }
+
+        return new String(arr, 1, arr.length - 2);
+    }
+}
