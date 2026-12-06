@@ -1,5 +1,4 @@
 import java.util.*;
-
 class Solution {
     public double minPrice(int[] prices, int[] discounts) {
         Arrays.sort(prices);
