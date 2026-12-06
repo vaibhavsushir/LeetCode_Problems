@@ -1,0 +1,37 @@
+
+class Solution {
+    public long findMaximumNumber(long k, int x) {
+        long low = 1;
+        long high = (long) 1e15;
+        long ans = 0;
+
+        while (low <= high) {
+            long mid = low + (high - low) / 2;
+
+            if (getPrice(mid, x) <= k) {
+                ans = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return ans;
+    }
+
+    private long getPrice(long num, int x) {
+        long count = 0;
+
+        for (int i = x; i <= 60; i += x) {
+            long half = 1L << (i - 1);
+            long cycle = half << 1;
+
+            long full = (num + 1) / cycle;
+            long rem = (num + 1) % cycle;
+
+            count += full * half + Math.max(0, rem - half);
+        }
+
+        return count;
+    }
+}
