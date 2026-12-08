@@ -1,9 +1,7 @@
 class Solution {
     public int minimumOperations(List<Integer> nums) {
         int n = nums.size();
-
         int[] dp = new int[4];
-
         for (int num : nums) {
             int[] next = new int[4];
 
