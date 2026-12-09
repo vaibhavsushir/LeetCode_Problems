@@ -1,5 +1,5 @@
 import java.util.*;
-class Solution {
+class Solution{
     public int[] findDiagonalOrder(List<List<Integer>> nums) {
         List<Integer> ans = new ArrayList<>();
         Map<Integer, List<Integer>> map = new TreeMap<>();
