@@ -1,0 +1,32 @@
+class Solution {
+    public String largestTimeFromDigits(int[] arr) {
+        String ans = "";
+
+        for (int a = 0; a < 4; a++) {
+            for (int b = 0; b < 4; b++) {
+                for (int c = 0; c < 4; c++) {
+                    for (int d = 0; d < 4; d++) {
+
+                        if (a == b || a == c || a == d ||
+                            b == c || b == d || c == d)
+                            continue;
+
+                        int hour = arr[a] * 10 + arr[b];
+                        int min = arr[c] * 10 + arr[d];
+
+                        if (hour < 24 && min < 60) {
+                            String time = String.format("%02d:%02d",
+                                                        hour, min);
+
+                            if (time.compareTo(ans) > 0) {
+                                ans = time;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return ans;
+    }
+}
