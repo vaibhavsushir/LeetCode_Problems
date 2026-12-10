@@ -1,4 +1,4 @@
-class Solution {
+class Solution{
     public int[] assignTasks(int[] servers, int[] tasks) {
         int n = servers.length;
         int m = tasks.length;
