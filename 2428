@@ -1,0 +1,18 @@
+class Solution {
+    public int maxSum(int[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+        int maxHourglass = 0;
+
+        for (int r = 1; r < m - 1; r++) {
+            for (int c = 1; c < n - 1; c++) {
+                int currentSum = grid[r - 1][c - 1] + grid[r - 1][c] + grid[r - 1][c + 1]
+                               + grid[r][c]
+                               + grid[r + 1][c - 1] + grid[r + 1][c] + grid[r + 1][c + 1];
+                maxHourglass = Math.max(maxHourglass, currentSum);
+            }
+        }
+
+        return maxHourglass;
+    }
+}
