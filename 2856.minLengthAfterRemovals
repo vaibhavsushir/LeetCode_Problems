@@ -1,6 +1,5 @@
 class Solution {
     public int minLengthAfterRemovals(List<Integer> nums) {
-
         int n = nums.size();
 
         int max = 0;
