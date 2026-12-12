@@ -1,0 +1,18 @@
+class Solution {
+    public long maxProduct(int[] nums) {
+        long mx1 = 0; // Largest absolute value
+        long mx2 = 0; // Second-largest absolute value
+
+        for (int num : nums) {
+            long absVal = Math.abs((long) num);
+            if (absVal > mx1) {
+                mx2 = mx1;
+                mx1 = absVal;
+            } else if (absVal > mx2) {
+                mx2 = absVal;
+            }
+        }
+
+        return 100000L * mx1 * mx2;
+    }
+}
