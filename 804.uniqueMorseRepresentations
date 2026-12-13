@@ -1,6 +1,4 @@
-
 import java.util.*;
-
 class Solution {
     public int uniqueMorseRepresentations(String[] words) {
         String[] morse = {
