@@ -1,0 +1,32 @@
+import java.util.TreeMap;
+
+class Solution {
+    public boolean isPossibleDivide(int[] nums, int k) {
+        if (nums.length % k != 0) {
+            return false;
+        }
+
+        TreeMap<Integer, Integer> counts = new TreeMap<>();
+        for (int num : nums) {
+            counts.put(num, counts.getOrDefault(num, 0) + 1);
+        }
+
+        while (!counts.isEmpty()) {
+            int start = counts.firstKey();
+            int freq = counts.get(start);
+
+            for (int x = start; x < start + k; x++) {
+                Integer currCount = counts.get(x);
+                if (currCount == null || currCount < freq) {
+                    return false;
+                }
+                if (currCount == freq) {
+                    counts.remove(x);
+                } else {
+                    counts.put(x, currCount - freq);
+                }
+            }
+        }
+        return true;
+    }
+}
