@@ -1,4 +1,3 @@
-
 class Solution {
     public int numMatchingSubseq(String s, String[] words) {
         int count = 0;
