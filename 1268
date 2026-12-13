@@ -1,0 +1,41 @@
+import java.util.*;
+
+class Solution {
+    private static class TrieNode {
+        TrieNode[] children = new TrieNode[26];
+        List<String> suggestions = new ArrayList<>();
+    }
+
+    public List<List<String>> suggestedProducts(String[] products, String searchWord) {
+        Arrays.sort(products);
+        TrieNode root = new TrieNode();
+
+        for (String product : products) {
+            TrieNode curr = root;
+            for (int i = 0; i < product.length(); i++) {
+                int idx = product.charAt(i) - 'a';
+                if (curr.children[idx] == null) {
+                    curr.children[idx] = new TrieNode();
+                }
+                curr = curr.children[idx];
+                if (curr.suggestions.size() < 3) {
+                    curr.suggestions.add(product);
+                }
+            }
+        }
+
+        List<List<String>> result = new ArrayList<>();
+        TrieNode curr = root;
+        for (int i = 0; i < searchWord.length(); i++) {
+            int idx = searchWord.charAt(i) - 'a';
+            if (curr == null || curr.children[idx] == null) {
+                curr = null;
+                result.add(Collections.emptyList());
+            } else {
+                curr = curr.children[idx];
+                result.add(curr.suggestions);
+            }
+        }
+        return result;
+    }
+}
