@@ -1,0 +1,48 @@
+class Solution {
+    public long minInitialStrength(int[] monsters, int[][] boosts) {
+        int n = monsters.length;
+        long[] diff = new long[n + 1];
+        long totalMonsters = 0;
+
+        for (int m : monsters) {
+            totalMonsters += m;
+        }
+
+        for (int[] b : boosts) {
+            int l = b[0], r = b[1], v = b[2];
+            diff[l] += v;
+            if (r + 1 < n) {
+                diff[r + 1] -= v;
+            }
+        }
+
+        long[] bonus = new long[n];
+        long curBonus = 0;
+        for (int i = 0; i < n; i++) {
+            curBonus += diff[i];
+            bonus[i] = curBonus;
+        }
+
+        long lo = 0, hi = totalMonsters, ans = totalMonsters;
+        while (lo <= hi) {
+            long mid = lo + (hi - lo) / 2;
+            if (canDefeatAll(monsters, bonus, mid)) {
+                ans = mid;
+                hi = mid - 1;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return ans;
+    }
+
+    private boolean canDefeatAll(int[] monsters, long[] bonus, long strength) {
+        for (int i = 0; i < monsters.length; i++) {
+            if (strength + bonus[i] < monsters[i]) {
+                return false;
+            }
+            strength = Math.max(0L, strength - monsters[i]);
+        }
+        return true;
+    }
+}
