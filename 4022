@@ -1,0 +1,36 @@
+class Solution {
+    public int kthDigit(long k) {
+        if (k <= 9) {
+            return (int) k;
+        }
+        k -= 9;
+
+        int d = 2;
+        long startBlock = 1;
+        long pow10 = 1;
+
+        while (true) {
+            long blocksInGroup = 9L * pow10;
+            long digitsPerBlock = 10L * d;
+            long groupDigits = blocksInGroup * digitsPerBlock;
+
+            if (k <= groupDigits) {
+                long blockIndex = startBlock + (k - 1) / digitsPerBlock;
+                long posInBlock = (k - 1) % digitsPerBlock;
+                long offsetInBlock = posInBlock / d;
+                int digitIndex = (int) (posInBlock % d);
+
+                long num = (blockIndex % 2 == 0)
+                        ? (10L * blockIndex + offsetInBlock)
+                        : (10L * blockIndex + 9L - offsetInBlock);
+
+                return String.valueOf(num).charAt(digitIndex) - '0';
+            }
+
+            k -= groupDigits;
+            d++;
+            startBlock *= 10L;
+            pow10 *= 10L;
+        }
+    }
+}
