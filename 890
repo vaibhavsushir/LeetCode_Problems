@@ -1,0 +1,32 @@
+import java.util.*;
+
+class Solution {
+    public List<String> findAndReplacePattern(String[] words, String pattern) {
+        List<String> result = new ArrayList<>();
+        for (String word : words) {
+            if (matches(word, pattern)) {
+                result.add(word);
+            }
+        }
+        return result;
+    }
+
+    private boolean matches(String word, String pattern) {
+        int[] lastWord = new int[26];
+        int[] lastPattern = new int[26];
+
+        for (int i = 0; i < word.length(); i++) {
+            int w = word.charAt(i) - 'a';
+            int p = pattern.charAt(i) - 'a';
+
+            if (lastWord[w] != lastPattern[p]) {
+                return false;
+            }
+
+            lastWord[w] = i + 1;
+            lastPattern[p] = i + 1;
+        }
+
+        return true;
+    }
+}
