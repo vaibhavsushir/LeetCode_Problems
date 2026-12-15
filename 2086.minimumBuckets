@@ -1,4 +1,3 @@
-
 class Solution {
     public int minimumBuckets(String hamsters) {
         int n = hamsters.length();
