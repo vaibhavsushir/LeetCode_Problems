@@ -1,0 +1,34 @@
+import java.util.*;
+
+class Solution {
+    public int[] prisonAfterNDays(int[] cells, int n) {
+        Map<String, Integer> seen = new HashMap<>();
+        boolean hasCycle = false;
+
+        for (int day = 0; day < n; day++) {
+            int[] next = nextDay(cells);
+            String key = Arrays.toString(next);
+
+            if (!hasCycle && seen.containsKey(key)) {
+                int cycleLen = day - seen.get(key);
+                int remainingDays = n - day - 1;
+                n = day + (remainingDays % cycleLen) + 1;
+                hasCycle = true;
+            } else if (!hasCycle) {
+                seen.put(key, day);
+            }
+
+            cells = next;
+        }
+
+        return cells;
+    }
+
+    private int[] nextDay(int[] cells) {
+        int[] next = new int[8];
+        for (int i = 1; i < 7; i++) {
+            next[i] = (cells[i - 1] == cells[i + 1]) ? 1 : 0;
+        }
+        return next;
+    }
+}
