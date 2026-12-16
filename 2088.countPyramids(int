@@ -2,7 +2,6 @@ class Solution {
     public int countPyramids(int[][] grid) {
         return countDirectional(grid, true) + countDirectional(grid, false);
     }
-
     private int countDirectional(int[][] grid, boolean upward) {
         int m = grid.length;
         int n = grid[0].length;
