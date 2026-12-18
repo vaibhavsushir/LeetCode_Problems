@@ -3,7 +3,6 @@ class Solution {
         if (root == null) {
             return null;
         }
-
         Node levelStart = root;
         while (levelStart.left != null) {
             Node curr = levelStart;
