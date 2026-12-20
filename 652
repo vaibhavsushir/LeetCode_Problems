@@ -1,0 +1,28 @@
+import java.util.*;
+
+class Solution {
+    public List<TreeNode> findDuplicateSubtrees(TreeNode root) {
+        List<TreeNode> result = new ArrayList<>();
+        Map<String, Integer> counts = new HashMap<>();
+        serialize(root, counts, result);
+        return result;
+    }
+
+    private String serialize(TreeNode node, Map<String, Integer> counts, List<TreeNode> result) {
+        if (node == null) {
+            return "#";
+        }
+
+        String left = serialize(node.left, counts, result);
+        String right = serialize(node.right, counts, result);
+        String serial = node.val + "," + left + "," + right;
+
+        int count = counts.getOrDefault(serial, 0) + 1;
+        counts.put(serial, count);
+        if (count == 2) {
+            result.add(node);
+        }
+
+        return serial;
+    }
+}
