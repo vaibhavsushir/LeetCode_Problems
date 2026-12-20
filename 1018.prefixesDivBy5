@@ -1,5 +1,4 @@
 import java.util.*;
-
 class Solution {
     public List<Boolean> prefixesDivBy5(int[] nums) {
         List<Boolean> ans = new ArrayList<>(nums.length);
