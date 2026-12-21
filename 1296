@@ -1,5 +1,4 @@
 import java.util.TreeMap;
-
 class Solution {
     public boolean isPossibleDivide(int[] nums, int k) {
         if (nums.length % k != 0) {
