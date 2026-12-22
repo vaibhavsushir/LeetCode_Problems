@@ -1,0 +1,32 @@
+class Solution {
+    public TreeNode addOneRow(TreeNode root, int val, int depth) {
+        if (depth == 1) {
+            TreeNode newRoot = new TreeNode(val);
+            newRoot.left = root;
+            return newRoot;
+        }
+        insertRow(root, val, depth, 1);
+        return root;
+    }
+
+    private void insertRow(TreeNode node, int val, int targetDepth, int currentDepth) {
+        if (node == null) {
+            return;
+        }
+
+        if (currentDepth == targetDepth - 1) {
+            TreeNode oldLeft = node.left;
+            TreeNode oldRight = node.right;
+
+            node.left = new TreeNode(val);
+            node.left.left = oldLeft;
+
+            node.right = new TreeNode(val);
+            node.right.right = oldRight;
+            return;
+        }
+
+        insertRow(node.left, val, targetDepth, currentDepth + 1);
+        insertRow(node.right, val, targetDepth, currentDepth + 1);
+    }
+}
