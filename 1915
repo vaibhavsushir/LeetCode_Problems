@@ -1,7 +1,6 @@
 class Solution {
     public long wonderfulSubstrings(String word) {
         long ans = 0;
-
         long[] freq = new long[1024];
 
         int mask = 0;
