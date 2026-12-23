@@ -1,0 +1,19 @@
+class Solution {
+    public int countNumbersWithUniqueDigits(int n) {
+        if (n == 0) {
+            return 1;
+        }
+
+        int total = 10; // k = 1: 0..9
+        int uniqueForLen = 9;
+        int availableDigits = 9;
+
+        for (int k = 2; k <= n && availableDigits > 0; k++) {
+            uniqueForLen *= availableDigits;
+            total += uniqueForLen;
+            availableDigits--;
+        }
+
+        return total;
+    }
+}
