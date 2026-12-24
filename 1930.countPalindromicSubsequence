@@ -1,7 +1,6 @@
 class Solution {
     public int countPalindromicSubsequence(String s) {
         int ans = 0;
-
         for (char c = 'a'; c <= 'z'; c++) {
             int first = s.indexOf(c);
             int last = s.lastIndexOf(c);
