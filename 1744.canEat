@@ -14,7 +14,6 @@ class Solution {
             long maxEaten = (day + 1) * cap;
             ans[i] = (day < pref[type + 1]) && (maxEaten > pref[type]);
         }
-
         return ans;
     }
 }
