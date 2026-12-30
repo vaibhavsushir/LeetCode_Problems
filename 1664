@@ -1,0 +1,41 @@
+class Solution {
+    public int waysToMakeFair(int[] nums) {
+        int totalEven = 0;
+        int totalOdd = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (i % 2 == 0) {
+                totalEven += nums[i];
+            } else {
+                totalOdd += nums[i];
+            }
+        }
+
+        int prefixEven = 0;
+        int prefixOdd = 0;
+        int fairWays = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (i % 2 == 0) {
+                totalEven -= nums[i];
+            } else {
+                totalOdd -= nums[i];
+            }
+
+            // After removal:
+            // newEven = prefixEven + totalOdd (shifted from odd suffix)
+            // newOdd  = prefixOdd  + totalEven (shifted from even suffix)
+            if (prefixEven + totalOdd == prefixOdd + totalEven) {
+                fairWays++;
+            }
+
+            if (i % 2 == 0) {
+                prefixEven += nums[i];
+            } else {
+                prefixOdd += nums[i];
+            }
+        }
+
+        return fairWays;
+    }
+}
