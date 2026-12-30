@@ -1,0 +1,24 @@
+import java.util.HashSet;
+import java.util.Set;
+
+class Solution {
+    public int maxNonOverlapping(int[] nums, int target) {
+        int count = 0;
+        int prefixSum = 0;
+        Set<Integer> seenPrefixes = new HashSet<>();
+        seenPrefixes.add(0);
+
+        for (int num : nums) {
+            prefixSum += num;
+            if (seenPrefixes.contains(prefixSum - target)) {
+                count++;
+                prefixSum = 0;
+                seenPrefixes.clear();
+                seenPrefixes.add(0);
+            } else {
+                seenPrefixes.add(prefixSum);
+            }
+        }
+        return count;
+    }
+}
