@@ -1,5 +1,4 @@
 import java.util.*;
-
 class Solution {
     public int rangeSum(int[] nums, int n, int left, int right) {
         int mod = 1000000007;
