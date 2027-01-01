@@ -1,0 +1,27 @@
+class Solution {
+    public int minimizedMaximum(int n, int[] quantities) {
+        int lo = 1, hi = 0;
+        for (int q : quantities) {
+            hi = Math.max(hi, q);
+        }
+
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (canDistribute(n, quantities, mid)) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return lo;
+    }
+
+    private boolean canDistribute(int n, int[] quantities, int maxLoad) {
+        long storesNeeded = 0;
+        for (int q : quantities) {
+            storesNeeded += (q + maxLoad - 1L) / maxLoad;
+            if (storesNeeded > n) return false;
+        }
+        return true;
+    }
+}
