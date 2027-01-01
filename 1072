@@ -1,0 +1,21 @@
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public int maxEqualRowsAfterFlips(int[][] matrix) {
+        Map<String, Integer> patternCount = new HashMap<>();
+        int maxRows = 0;
+
+        for (int[] row : matrix) {
+            StringBuilder key = new StringBuilder(row.length);
+            int flipBit = row[0];
+            for (int val : row) {
+                key.append(val ^ flipBit);
+            }
+            int count = patternCount.merge(key.toString(), 1, Integer::sum);
+            maxRows = Math.max(maxRows, count);
+        }
+
+        return maxRows;
+    }
+}
