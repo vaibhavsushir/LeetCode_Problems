@@ -4,7 +4,6 @@ class Solution {
         if (nums.length % k != 0) {
             return false;
         }
-
         TreeMap<Integer, Integer> counts = new TreeMap<>();
         for (int num : nums) {
             counts.put(num, counts.getOrDefault(num, 0) + 1);
