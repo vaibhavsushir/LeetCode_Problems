@@ -1,0 +1,20 @@
+import java.util.Arrays;
+
+class Solution {
+    public int minIncrementForUnique(int[] nums) {
+        Arrays.sort(nums);
+        int moves = 0;
+        int nextAvailable = 0;
+
+        for (int num : nums) {
+            if (num < nextAvailable) {
+                moves += nextAvailable - num;
+                nextAvailable++;
+            } else {
+                nextAvailable = num + 1;
+            }
+        }
+
+        return moves;
+    }
+}
