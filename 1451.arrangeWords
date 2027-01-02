@@ -1,5 +1,5 @@
 import java.util.*;
-class Solution {
+class Solution{
     public String arrangeWords(String text) {
         String[] words = text.split(" ");
         words[0] = Character.toLowerCase(words[0].charAt(0)) + words[0].substring(1);
