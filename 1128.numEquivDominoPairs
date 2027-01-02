@@ -9,6 +9,6 @@ class Solution{
             ans += count[key];
             count[key]++;
         }
-        return ans;
+    return ans;
     }
 }
