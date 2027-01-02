@@ -1,0 +1,32 @@
+class Solution {
+    private static final int MOD = 1_000_000_007;
+
+    public int threeSumMulti(int[] arr, int target) {
+        long[] count = new long[101];
+        for (int val : arr) {
+            count[val]++;
+        }
+
+        long ans = 0;
+        for (int x = 0; x <= 100; x++) {
+            if (count[x] == 0) continue;
+            for (int y = x; y <= 100; y++) {
+                if (count[y] == 0) continue;
+                int z = target - x - y;
+                if (z < y || z > 100 || count[z] == 0) continue;
+
+                if (x == y && y == z) {
+                    ans += count[x] * (count[x] - 1) * (count[x] - 2) / 6;
+                } else if (x == y) {
+                    ans += (count[x] * (count[x] - 1) / 2) * count[z];
+                } else if (y == z) {
+                    ans += count[x] * (count[y] * (count[y] - 1) / 2);
+                } else {
+                    ans += count[x] * count[y] * count[z];
+                }
+                ans %= MOD;
+            }
+        }
+        return (int) ans;
+    }
+}
